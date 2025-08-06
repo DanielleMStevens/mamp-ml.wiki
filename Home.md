@@ -8,6 +8,28 @@ Useful information can include:
 * are you using an HPC
 * Output of the error
 
+## Guide to installing conda locally
+
+If you have yet to install conda and are working on your own machine (not HPC), please use the directions below to help with install.
+
+```
+# go to this website https://www.anaconda.com/distribution/
+# select the 3rd distribution if you don't already use anaconda 
+# my computer is a linux, so I have downloaded the linux distribution and can use bash to intall it
+bash Anaconda-latest-Linux-x86_64.sh
+
+# run so your computer can find conda with your path
+# for anaconda 2 :
+export PATH=~/anaconda2/bin:$PATH
+
+# for anaconda 3 :
+export PATH=~/anaconda3/bin:$PATH
+
+# if you need to initalize conda
+conda init 
+source ~/.bashrc
+```
+
 ## Potential modifications for HPC users
 Due to a combination of permission and security limitations, you may not be able to install mamp-ml directly using the install script. This is, in part, many HPCs have some software already available that you don't need to install. If this is you, please try installing manually rather than running the install_script with the following commands: 
 
