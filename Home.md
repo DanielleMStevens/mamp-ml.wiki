@@ -37,8 +37,42 @@ Due to a combination of permission and security limitations, you may not be able
 ```
 # if your HPC uses module to install software, please use that to activate conda
 module load anaconda3
-
 ```
 
 
+## Error: Can't activate/find conda environment
+Depending on the computer I tested on, sometimes the conda environment names would get relabeled. If you have issues with this, check what condo environments you have installed and adjust the activation command accordingly.
+
 ```
+# to list all the conda environments
+conda info --envs
+```
+
+Which gave (for example) the following output:
+```
+/content/mamp-ml# conda info --envs
+                                                                                
+# conda environments:                                                           
+#                                                                               
+                       /content/mamp-ml/esmfold-conda/esmfold-conda             
+                       /content/mamp-ml/localcolabfold/colabfold-conda          
+                       /content/mamp-ml/localcolabfold/conda                    
+base                   /usr/local                        
+```
+
+Then adjust the following run instructions:
+```
+# old 
+# activate AlphaFold and run (please update your path)
+conda activate localfold
+export PATH="/global/scratch/users/dmstev/localcolabfold/colabfold-conda/bin:$PATH" 
+colabfold_batch --num-models 1 ./mamp-ml/intermediate_files/receptor_full_length.fasta \
+   ./mamp-ml/intermediate_files/receptor_only/
+
+# new environment path
+conda activate /content/mamp-ml/localcolabfold/colabfold-conda
+export PATH="/content/mamp-ml/localcolabfold/colabfold-conda/bin:$PATH" 
+colabfold_batch --num-models 1 ./mamp-ml/intermediate_files/receptor_full_length.fasta \
+   ./mamp-ml/intermediate_files/receptor_only/
+```
+
