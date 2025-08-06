@@ -36,9 +36,13 @@ Due to a combination of permission and security limitations, you may not be able
 
 ```
 # if your HPC uses module to install software, please use that to activate conda
+# example from HPC user #1
 module load anaconda3
-```
 
+# example from HPC user #2
+module load conda/latest
+```
+This will likely need to be modified depending on your HPC's set up, so please check their documentation for specifics.
 
 ## Error: Can't activate/find conda environment
 Depending on the computer I tested on, sometimes the conda environment names would get relabeled. If you have issues with this, check what condo environments you have installed and adjust the activation command accordingly.
