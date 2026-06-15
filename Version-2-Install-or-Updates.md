@@ -45,17 +45,7 @@ Hi! To mamp-ml both more stable and easier to use, I have completely refactored 
                                                                                                                                                                                                                                  
   ESMFold runs in-process; no separate conda env.                                                                                                                                                                                
    
-  ## 3. Editable clone (for development)                                                                                                                                                                                         
-                                                            
-  ```bash
-  git clone --branch version2 https://github.com/DanielleMStevens/mamp-ml.git
-  cd mamp-ml                                                                                                                                                                                                                     
-  pip install -e .[esmfold,dev]
-  ```                                                                                                                                                                                                                            
-                                                            
-  The `-e` flag means code edits take effect without re-installing. The `[dev]` extra adds `pytest` + `ruff` so you can run the test suite (`pytest tests/`).                                                                    
-   
-  ## 4. Full install with ColabFold (one command)                                                                                                                                                                                
+  ## 3. Full install with ColabFold (one command)                                                                                                                                                                                
                                                             
   ```bash
   git clone --branch version2 https://github.com/DanielleMStevens/mamp-ml.git
@@ -73,7 +63,7 @@ Hi! To mamp-ml both more stable and easier to use, I have completely refactored 
   mamp-ml predict input.xlsx --device cuda                                                                                                                                                                                       
   ```                                                                                                                                                                                                                            
                                                                                                                                                                                                                                  
-  ## 5. HPC cluster install                                                                                                                                                                                                      
+  ## 4. HPC cluster install                                                                                                                                                                                                      
                                                             
   On a shared cluster where you don't have root or write access to system Python:
 
